@@ -1,0 +1,222 @@
+{% extends 'cafe/base.html' %}
+
+{% block title %}Base CafeBakery — авторские завтраки и кофе{% endblock %}
+{% block description %}Авторские завтраки, свежая выпечка и кофе в сердце Грозного.{% endblock %}
+
+{% block content %}
+<header class="hero" id="top">
+      <nav class="nav">
+        <a class="logo" href="#top"
+          ><span>BASE</span><small>CAFEBakery</small></a
+        >
+        <button class="burger" type="button" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+        <div class="nav__links">
+          <a href="#top" class="active">Главная</a>
+          <a href="#menu">Меню</a>
+          <a href="#about">О нас</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#branches">Адреса</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+      </nav>
+
+      <div class="hero__content container">
+        <div class="hero__text">
+          <p class="eyebrow">BASE CAFEBakery</p>
+          <h1>Авторские завтраки<br />и блюда дня<br />в сердце Грозного</h1>
+          <p class="hero__subtitle">
+            Свежая выпечка, ароматный кофе и блюда, которые мы вкладываем в
+            душу.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#menu">Посмотреть меню</a>
+            <a class="btn btn--ghost" href="#branches">Наши адреса</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="plate plate--main"><span>☕</span></div>
+          <div class="plate plate--small"><span>🥐</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="features container">
+        <article>
+          <span>🌿</span><b>Свежие продукты</b
+          ><small>Только качественные ингредиенты</small>
+        </article>
+        <article>
+          <span>☕</span><b>Авторский кофе</b
+          ><small>Спешелти зерна и мягкая обжарка</small>
+        </article>
+        <article>
+          <span>🥐</span><b>Свежая выпечка</b
+          ><small>Готовим каждый день на месте</small>
+        </article>
+        <article>
+          <span>🍽️</span><b>Блюда дня</b
+          ><small>Разнообразное меню каждый день</small>
+        </article>
+        <article>
+          <span>🤍</span><b>Сделано с душой</b><small>Сервис и атмосфера</small>
+        </article>
+      </section>
+
+      <section class="section container" id="menu">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Меню</p>
+            <h2>Популярные блюда</h2>
+          </div>
+          <a class="link" href="{% url 'menu' %}">Смотреть всё меню →</a>
+        </div>
+        <div class="menu-search menu-search--home">
+          <input
+            type="text"
+            id="homeMenuSearch"
+            placeholder="Найти кофе, завтрак или десерт..."
+          />
+        </div>
+        <div class="filters" data-filter-root>
+          <button class="chip active" data-category="all">Все</button>
+          {% for category in categories %}<button
+            class="chip"
+            data-category="{{ category.slug }}"
+          >
+            {{ category.name }}</button
+          >{% endfor %}
+        </div>
+        <div class="dish-grid" id="dishGrid">
+          {% for dish in popular_dishes %}
+          <article class="dish-card" data-category="{{ dish.category.slug }}">
+            <div class="dish-card__img gradient-{{ forloop.counter }}">
+              <span>{{ dish.category.icon }}</span
+              ><button aria-label="Добавить в избранное">♡</button>
+            </div>
+            <div class="dish-card__body">
+              <h3>{{ dish.title }}</h3>
+              <p>{{ dish.description }}</p>
+              <div>
+                <small>{{ dish.weight }}</small><b>{{ dish.price }} ₽</b>
+              </div>
+            </div>
+          </article>
+          {% empty %}
+          <p>Добавь блюда через админку Django.</p>
+          {% endfor %}
+        </div>
+      </section>
+      
+
+      <section class="about" id="about">
+        <div class="about__image"></div>
+        <div class="about__content">
+          <p class="eyebrow">О нас</p>
+          <h2>Base CafeBakery —<br />это про своё, родное</h2>
+          <p>
+            Мы бережно храним традиции чеченской кухни и дополняем их
+            современными идеями. В каждом блюде — качество, вкус и забота о
+            гостях.
+          </p>
+          <div class="about__icons">
+            <span>🌱 Натуральные продукты</span><span>🥐 Свежая выпечка</span
+            ><span>🏡 Уютная атмосфера</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="gallery">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Галерея</p>
+            <h2>Атмосфера Base</h2>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          {% for image in gallery_images %}
+          <button
+            class="gallery-item"
+            type="button"
+            data-title="{{ image.title }}"
+            data-image="{{ image.image_url }}"
+          >
+            <img src="{{ image.image_url }}" alt="{{ image.title }}" />
+            <span>{{ image.title }}</span>
+          </button>
+          {% empty %}
+          <p>Добавь фотографии галереи через админку Django.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <div class="gallery-modal" id="galleryModal">
+        <button class="gallery-modal__close" id="galleryClose" type="button">×</button>
+        <img class="gallery-modal__img" id="galleryModalImg" src="" alt="" />
+        <p id="galleryModalTitle"></p>
+      </div>
+
+      <section class="section container" id="branches">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Наши адреса</p>
+            <h2>Филиалы</h2>
+          </div>
+        </div>
+        <div class="branch-grid">
+          {% for branch in branches %}
+          <article class="branch-card">
+            <div
+              class="branch-card__photo gradient-branch-{{ forloop.counter }}"
+            ></div>
+            <div class="branch-card__body">
+              <h3>{{ branch.address }}</h3>
+              <p>{{ branch.city }}</p>
+              <p>🕘 {{ branch.working_hours }}</p>
+              {% if branch.map_link %}<a
+                href="{{ branch.map_link }}"
+                target="_blank"
+                rel="noopener"
+                >Построить маршрут</a
+              >{% else %}<a
+                href="https://2gis.ru/grozny/search/{{ branch.address|urlencode }}"
+                target="_blank"
+                rel="noopener"
+                >Построить маршрут</a
+              >{% endif %}
+            </div>
+          </article>
+          {% empty %}
+          <p>Добавь филиалы через админку.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="reviews" id="reviews">
+        <div class="container reviews__wrap">
+          <div>
+            <p class="eyebrow">Отзывы</p>
+            <h2>Что говорят гости</h2>
+          </div>
+          <div class="review-track">
+            {% for review in reviews %}
+            <article>
+              <b>{{ review.author }}</b><span>{{ review.rating }} ★</span>
+              <p>{{ review.text }}</p>
+            </article>
+            {% empty %}
+            <article>
+              <b>Гость Base</b><span>5 ★</span>
+              <p>Очень уютное место, вкусные завтраки и красивый интерьер.</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    </main>
+
+{% endblock %}

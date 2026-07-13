@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Base CafeBakery{% endblock %}</title>
+    <meta name="description" content="{% block description %}Авторские завтраки, свежая выпечка и кофе в сердце Грозного.{% endblock %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'cafe/css/style.css' %}" />
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+
+    <footer class="footer" id="contacts">
+      <div class="container footer__grid">
+        <a class="logo" href="{% url 'home' %}#top"><span>BASE</span><small>CAFEBakery</small></a>
+        <div>
+          <b>Меню</b>
+          <a href="{% url 'home' %}#menu">Завтраки</a>
+          <a href="{% url 'home' %}#menu">Выпечка</a>
+          <a href="{% url 'home' %}#menu">Кофе</a>
+        </div>
+        <div>
+          <b>Контакты</b>
+          <a href="tel:+79380000000">+7 (938) 000-00-00</a>
+          <a href="https://instagram.com/base_cafebakery" target="_blank" rel="noopener">@base_cafebakery</a>
+          <span>Грозный</span>
+        </div>
+        <form class="subscribe lead-form-footer" id="leadForm" data-lead-url="{% url 'lead_api' %}">
+          {% csrf_token %}
+          <b>Связаться с нами</b>
+          <input name="name" placeholder="Ваше имя" required />
+          <input name="phone" placeholder="Телефон" required />
+          <input name="message" placeholder="Комментарий" />
+          <button type="submit">→</button>
+          <p class="form-status" id="leadStatus"></p>
+        </form>
+      </div>
+    </footer>
+    <script src="{% static 'cafe/js/main.js' %}"></script>
+  </body>
+</html>

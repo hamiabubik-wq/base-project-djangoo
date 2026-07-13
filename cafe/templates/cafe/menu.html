@@ -1,0 +1,33 @@
+{% extends 'cafe/base.html' %}
+
+{% block title %}Меню — Base CafeBakery{% endblock %}
+{% block body_class %}menu-page{% endblock %}
+
+{% block content %}
+<nav class="nav nav--solid">
+  <a class="logo" href="{% url 'home' %}"><span>BASE</span><small>CAFEBakery</small></a>
+  <a class="nav__cta" href="{% url 'home' %}">На главную</a>
+</nav>
+
+<main class="container section">
+  <div class="section__head">
+    <div>
+      <p class="eyebrow">Полное меню</p>
+      <h1>Меню Base</h1>
+    </div>
+  </div>
+
+  <div class="menu-search">
+    <input id="menuSearch" placeholder="Найти блюдо..." />
+  </div>
+
+  <div class="filters">
+    <button class="chip active" data-api-category="all">Все</button>
+    {% for category in categories %}
+    <button class="chip" data-api-category="{{ category.slug }}">{{ category.name }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="dish-grid" id="apiMenuGrid"></div>
+</main>
+{% endblock %}
